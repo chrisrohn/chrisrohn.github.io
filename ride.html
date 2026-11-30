@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-U9Zm50Jub5dBOW6zr55xoJPu2gMo1ZH5u2jUEGCjFXM=' 'sha256-q8PjUTYH93lAf9vqH726DxqlStOFkXop3B6LJ5dt5jM=' 'sha256-GQnpqq664QpNu9rzhA/Zd2AXH3AsRWPepByn/hgiw+I='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://api.github.com https://api.open-meteo.com https://tiles.openfreemap.org https://brouter.de https://overpass-api.de; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-U9Zm50Jub5dBOW6zr55xoJPu2gMo1ZH5u2jUEGCjFXM=' 'sha256-q8PjUTYH93lAf9vqH726DxqlStOFkXop3B6LJ5dt5jM=' 'sha256-+C2Gt4qZXpBd5EC6f2F4Hfp01W1MFQavbKN8UA0chXE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org; font-src 'self'; connect-src 'self' https://api.github.com https://api.open-meteo.com https://tiles.openfreemap.org https://brouter.de https://overpass-api.de; manifest-src 'self'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
@@ -995,8 +995,8 @@ body:not(.riding) .cue { -webkit-line-clamp: 6; }
   <div class="rbar">
     <label class="day"><span class="sr">Session</span><select id="day"></select></label>
     <span class="sbclock num" id="sb-clock" aria-hidden="true"></span>
-    <button type="button" class="chip sensor" id="btn-hr" aria-label="Connect heart-rate sensor"><i></i>HR</button>
-    <button type="button" class="chip sensor" id="btn-csc" aria-label="Connect cadence, speed or power sensor"><i></i>Cad</button>
+    <button type="button" class="chip sensor" id="btn-hr" aria-label="HR: connect heart-rate sensor"><i></i>HR</button>
+    <button type="button" class="chip sensor" id="btn-csc" aria-label="Cad: connect cadence, speed or power sensor"><i></i>Cad</button>
     <button type="button" class="chip sensor" id="btn-trainer" aria-label="Connect smart trainer"><i></i>Trainer</button>
     <span class="chip sensor" id="gps-chip"><i></i>GPS</span>
     <span class="sbbatt num" id="sb-batt" aria-hidden="true"></span>
@@ -1061,6 +1061,7 @@ body:not(.riding) .cue { -webkit-line-clamp: 6; }
       </section>
 
       <div class="rtiles" id="w-tiles" role="group" aria-label="Your fields"></div>
+      <span id="unit-flip-hint" hidden>Tap to switch imperial / metric</span>
 
       <section class="rtiles wxbar" id="wxbar" hidden aria-label="Weather">
         <div class="rtile"><span class="k">Temp</span><span class="v num" id="wx-temp">—</span><span class="s" id="wx-feels"></span></div>
@@ -5137,7 +5138,7 @@ self.RideCore = (() => {
       const el = document.createElement(f.flip && cls === "w" ? "button" : "div");
       el.className = `rtile${f.flip && cls === "w" ? " unit-flip" : ""}`;
       el.dataset.f = f.id;
-      if (el instanceof HTMLButtonElement) { el.type = "button"; el.setAttribute("aria-label", `${label(f)}; tap to switch imperial / metric`); }
+      if (el instanceof HTMLButtonElement) { el.type = "button"; el.setAttribute("aria-describedby", "unit-flip-hint"); }   // named by what it shows (WCAG 2.5.3), the action as its description
       const k = document.createElement("span"), v = document.createElement("span");
       k.className = "k"; v.className = "v num"; v.textContent = "—";
       if (!used.has(id)) { v.id = id; used.add(id); }
